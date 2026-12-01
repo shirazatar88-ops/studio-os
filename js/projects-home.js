@@ -11,7 +11,7 @@ function renderHome(){
     h+=tabsBar();
     if(S.tab!=="projects"){
       m.innerHTML=h+'<div id="tabBody"></div>'; wireTabs();
-      if(S.tab==="today") renderToday(); else if(S.tab==="contacts") renderContacts(); else renderInbox();
+      if(S.tab==="today") renderToday(); else if(S.tab==="contacts") renderContacts(); else if(S.tab==="quotes") renderQuotes(); else renderInbox();
       return;
     }
     var activeCount=all.filter(function(p){return overall(p)<100;}).length;

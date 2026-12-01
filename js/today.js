@@ -1,7 +1,7 @@
 /* סטודיו שירז עטר · הבוקר שלי */
 /* ===== home tabs: today / contacts / inbox ===== */
 function tabsBar(){
-  var T=[["today","הבוקר שלי"],["projects","פרויקטים"],["contacts","ספקים ואנשי קשר"],["inbox","מהמייל"]];
+  var T=[["today","הבוקר שלי"],["projects","פרויקטים"],["quotes","הצעות מחיר"],["contacts","ספקים ואנשי קשר"],["inbox","מהמייל"]];
   return '<div class="tabs" role="tablist">'+T.map(function(t){ var on=S.tab===t[0];
     return '<button role="tab" aria-selected="'+(on?'true':'false')+'" class="tab'+(on?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join("")+'</div>';
 }
