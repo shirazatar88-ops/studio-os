@@ -73,11 +73,6 @@ function renderNewPass(){
 }
 
 /* ===== data loading ===== */
-async function loadAdmin(){
-  var r=await sb.from("projects").select("*").order("created_at",{ascending:true});
-  if(r.error) throw r.error;
-  S.projects=r.data.map(fromRow);
-}
 async function loadClient(){
   var r=await sb.rpc("client_projects");
   if(r.error) throw r.error;

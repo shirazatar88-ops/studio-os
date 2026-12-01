@@ -1,5 +1,5 @@
 /* סטודיו שירז עטר · מסמכי הפרויקט */
-function newId(){ return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+"-"+Math.random().toString(36).slice(2)); }
+function newId(){ return uuid(); }
 function fileExt(n){ return (n.match(/\.[A-Za-z0-9]{1,8}$/)||[""])[0].toLowerCase(); }
 function docsHtml(P,editable){
   var r='';

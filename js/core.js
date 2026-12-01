@@ -54,8 +54,7 @@ function toRow(P){
   return { name:P.name||"פרויקט", client_name:P.client||"", category:P.category||"כללי",
     client_email:(P.clientEmail&&P.clientEmail.trim())?P.clientEmail.trim().toLowerCase():null,
     shopping_deadline:P.shoppingDeadline||null,
-    data:{stages:P.stages,payments:P.payments,suppliers:P.suppliers,plans:P.plans,
-          budgetLines:P.budgetLines,tasks:P.tasks,journal:P.journal,docs:P.docs,vis:P.vis||{},ffe:P.ffe||[]} };
+    data:{vis:P.vis||{}} };
 }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 function fmtDate(s){ if(!s) return ""; var p=String(s).slice(0,10).split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : s; }
@@ -76,11 +75,4 @@ function defaultStages(){
 var saveTimer=null, pending={};
 function setStat(t,bad){ var e=$("saveStat"); if(e){ e.textContent=t; e.style.color=bad?"var(--bad)":"var(--muted)"; } }
 function save(P){ pending[P.id]=P; setStat("שומר…"); clearTimeout(saveTimer); saveTimer=setTimeout(flush,600); }
-async function flush(){
-  var ids=Object.keys(pending), list=ids.map(function(k){return pending[k];}); pending={};
-  for(var i=0;i<list.length;i++){
-    var r=await sb.from("projects").update(toRow(list[i])).eq("id",list[i].id);
-    if(r.error){ setStat("שגיאת שמירה — בדקי חיבור",true); pending[list[i].id]=list[i]; return; }
-  }
-  setStat("נשמר ✓"); paintBell();
-}
+/* flush() – the actual saving – lives in data.js */

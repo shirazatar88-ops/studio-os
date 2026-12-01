@@ -72,10 +72,10 @@ function renderHome(){
         var name=$("npName").value.trim(); if(!name){ $("npErr").textContent="חסר שם פרויקט"; return; }
         $("npSave").disabled=true;
         var row={ name:name, client_name:$("npClient").value.trim(), category:$("npCat").value.trim()||"כללי",
-          data:{stages:defaultStages(),payments:[],suppliers:[],plans:[],budgetLines:[],tasks:[],journal:[],docs:[],vis:{},ffe:[]} };
+          data:{vis:{}} };
         var r=await sb.from("projects").insert(row).select().single();
         if(r.error){ $("npSave").disabled=false; $("npErr").textContent="לא נשמר — נסי שוב"; return; }
-        S.projects.push(fromRow(r.data)); S.activeId=r.data.id; S.showNew=false; S.view="project"; renderApp();
+        var NP=fromRow(r.data); NP.budgetLines=[]; NP.stages=defaultStages(); S.projects.push(NP); save(NP); S.activeId=r.data.id; S.showNew=false; S.view="project"; renderApp();
       };
     }
   }
